@@ -1,0 +1,123 @@
+ /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: url('/green.jpeg') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: white;
+      text-align: center;
+      animation: fadeBg 20s infinite alternate ease-in-out;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      position: relative;
+      padding: 5px;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: '';
+      width: 0%;
+      height: 2px;
+      background: #ffcc00;
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Title typing effect */
+    h1 {
+      font-size: 3rem;
+      margin-top: 50px;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #ffcc00;
+      width: 0;
+      animation: typing 4s steps(30, end) forwards, blink 0.7s infinite;
+      margin-bottom: 20px;
+    }
+
+    /* Content */
+    .content {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 700px;
+      margin: auto;
+      animation: slideUp 2s ease-in-out;
+    }
+
+    .content p {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px;
+      font-size: 0.9rem;
+    }
+
+    /* Keyframes */
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+
+    @keyframes fadeBg {
+      0% { background-position: center top; }
+      100% { background-position: center bottom; }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
